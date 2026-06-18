@@ -1,36 +1,181 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Authentication Dashboard
 
-## Getting Started
+## Overview
 
-First, run the development server:
+This project is a Next.js application built with App Router, TypeScript, and Tailwind CSS. It includes authentication, protected routes, middleware-based access control, and a dashboard with server-side pagination, search, sorting, and reusable components.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Tech Stack
+
+* Next.js (App Router)
+* TypeScript
+* Tailwind CSS
+* React Hooks
+* Middleware
+* Cookies (js-cookie)
+
+---
+
+## Features
+
+### Authentication
+
+* Login page (`/login`)
+* Mock authentication API
+* Token stored in cookies
+* Logout functionality
+
+### Protected Routes
+
+* Middleware protection for dashboard and profile pages
+* Unauthorized users are redirected to the login page
+
+### Dashboard
+
+* Protected dashboard page
+* User listing table
+* Search users by name or email
+* Sorting (ID, Name, Email)
+* Pagination
+* Loading state
+* Error handling
+
+### Reusable Components
+
+* DataTable component for rendering user data
+
+### Type Safety
+
+* Strict TypeScript interfaces
+* Shared User model
+
+---
+
+## Project Structure
+
+```text
+app
+├── api
+│   ├── login
+│   │   └── route.ts
+│   └── users
+│       └── route.ts
+├── dashboard
+│   └── page.tsx
+├── login
+│   └── page.tsx
+├── profile
+│   └── page.tsx
+├── lib
+│   ├── auth.ts
+│   └── users.ts
+├── types
+│   └── user.ts
+
+components
+└── DataTable.tsx
+
+middleware.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Authentication Flow
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. User enters email and password on the Login page.
+2. Login request is sent to `/api/login`.
+3. API validates credentials.
+4. Token is stored in cookies.
+5. User is redirected to the Dashboard.
+6. Middleware checks for token before allowing access to protected routes.
+7. Logout removes the token and redirects back to Login.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+### Login
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```http
+POST /api/login
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Request:
 
-## Deploy on Vercel
+```json
+{
+  "email": "admin@test.com",
+  "password": "password123"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Response:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```json
+{
+  "success": true,
+  "token": "sample-token"
+}
+```
+
+### Users
+
+```http
+GET /api/users?page=1&limit=10
+```
+
+Supports:
+
+* Pagination
+* Search
+* Sorting
+
+Example:
+
+```http
+/api/users?page=1&limit=10&search=user&sortBy=name&order=asc
+```
+
+---
+
+## Installation
+
+```bash
+git clone <repository-url>
+
+cd nextjs-auth-dashboard
+
+npm install
+
+npm run dev
+```
+
+Application runs on:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Build
+
+```bash
+npm run build
+```
+
+---
+
+## Deployment
+
+The application can be deployed on Vercel.
+
+---
+
+## Author
+
+Abhishek Singh
+Frontend Developer
+React.js | Next.js | TypeScript
+
+```
+```
